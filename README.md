@@ -1,4 +1,4 @@
-# Agentiq
+# Agentiq (Concept)
 
 Agentiq — A YAML-first Agentic AI framework that lets you build autonomous AI workflows without writing code.
 
