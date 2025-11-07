@@ -1,0 +1,25 @@
+workflow:
+  name: ecommerce_optimization
+  description: "An Agentic workflow that analyzes store data and creates a marketing plan."
+
+  agents:
+    - id: data_analyst
+      model: models/gemini-2.5-flash
+      role: "Analyze ecommerce sales data and find weak points."
+      tools:
+        - type: python_exec
+      memory: local
+      output: analysis_report
+
+    - id: marketing_agent
+      model: models/gemini-2.5-flash
+      role: "Use analysis_report to create targeted marketing strategies."
+      tools:
+        - type: web_fetch
+      input: analysis_report
+      output: marketing_plan
+
+  flow:
+    - from: data_analyst
+      to: marketing_agent
+      type: sequential

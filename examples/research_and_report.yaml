@@ -1,0 +1,22 @@
+workflow:
+  name: research_and_report
+  description: "A workflow to research a topic and generate a Markdown report."
+
+  agents:
+    - id: researcher
+      model: models/gemini-2.5-flash
+      role: "You are a research analyst. Your job is to find the most relevant and up-to-date information on a given topic."
+      tools:
+        - type: web_fetch
+      output: research_findings
+
+    - id: writer
+      model: models/gemini-2.5-flash
+      role: "You are a technical writer. Your job is to take research findings and write a clear, concise, and well-structured Markdown report."
+      input: research_findings
+      output: markdown_report
+
+  flow:
+    - from: researcher
+      to: writer
+      type: sequential
